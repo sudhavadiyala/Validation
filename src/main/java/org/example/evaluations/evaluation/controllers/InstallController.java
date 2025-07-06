@@ -15,6 +15,7 @@ public class InstallController {
     private IDeployService deployService;
 
     //Implement your API here
+    @PostMapping()
     public InstallResponseDto postApi(@RequestBody InstallRequestDto requestDto) {
         if (requestDto.getAppId() == null) {
             throw new IllegalArgumentException("AppId is null");

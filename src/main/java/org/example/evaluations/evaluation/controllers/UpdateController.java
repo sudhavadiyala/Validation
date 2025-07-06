@@ -20,6 +20,7 @@ public class UpdateController {
     private IDeployService deployService;
 
     //Implement your API here
+    @PostMapping()
     public UpdateResponseDto postApi(@RequestBody UpdateRequestDto requestDto) {
 
         if (requestDto.getAppId() == null || requestDto.getVersion() == null) {
