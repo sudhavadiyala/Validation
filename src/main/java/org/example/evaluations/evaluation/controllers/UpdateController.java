@@ -37,6 +37,9 @@ public class UpdateController {
 
     @GetMapping("/{id}/installedVersion/{version}")
     public CheckUpdateResponseDto getApi(@PathVariable UUID id, @PathVariable String version) {
+        if (id == null || version == null) {
+            throw new IllegalArgumentException("Either AppId or version is missing");
+        }
         Version ver = deployService.getLatestVersion(id, version);
         
         CheckUpdateResponseDto response = new CheckUpdateResponseDto();
